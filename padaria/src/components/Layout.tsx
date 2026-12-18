@@ -60,7 +60,7 @@ export function Layout({ children, onLogout }: { children: ReactNode; onLogout?:
       {/* Topo (celular/tablet) */}
       <header className="lg:hidden sticky top-0 z-30 bg-brown-700 text-white px-4 py-3 flex items-center justify-between print:hidden">
         <Brand small />
-        <button className="btn bg-brown-600 text-white min-h-[48px] px-4" onClick={() => setOpen(true)} aria-label="Abrir menu" aria-expanded={open}>
+        <button className="btn bg-brown-600 text-white min-h-[48px] px-4 shrink-0 whitespace-nowrap" onClick={() => setOpen(true)} aria-label="Abrir menu" aria-expanded={open}>
           ☰ Menu
         </button>
       </header>
@@ -87,10 +87,10 @@ export function Layout({ children, onLogout }: { children: ReactNode; onLogout?:
 function Brand({ small = false }: { small?: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <div className={`${small ? 'w-11 h-11 text-2xl' : 'w-14 h-14 text-3xl'} rounded-2xl bg-cream-100 grid place-items-center`} aria-hidden>🥖</div>
+      <div className={`${small ? 'w-11 h-11 text-2xl' : 'w-14 h-14 text-3xl'} rounded-2xl bg-cream-100 grid place-items-center shrink-0`} aria-hidden>🥖</div>
       <div className="leading-tight">
-        <div className={`${small ? 'text-lg' : 'text-xl'} font-extrabold text-white`}>Padaria</div>
-        <div className="text-cream-200 text-sm font-semibold">Precificação inteligente</div>
+        <div className={`${small ? 'text-lg' : 'text-xl'} font-extrabold text-white`}>Precificação de Produtos</div>
+        <div className="text-cream-200 text-sm font-semibold">Padaria</div>
       </div>
     </div>
   );

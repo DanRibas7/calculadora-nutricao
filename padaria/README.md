@@ -1,4 +1,4 @@
-# Padaria · Sistema de Precificação Inteligente
+# Precificação de Produtos (padaria)
 
 Aplicativo web (React + TypeScript + Tailwind CSS) para cadastrar produtos de revenda,
 ingredientes e receitas, calcular custos e definir preços de venda pelos multiplicadores
