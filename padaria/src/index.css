@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --color-cream-50: #fdfaf4;
+  --color-cream-100: #f8f1e4;
+  --color-cream-200: #f0e3cb;
+  --color-cream-300: #e5d1ac;
+  --color-brown-400: #b07f52;
+  --color-brown-500: #93633a;
+  --color-brown-600: #7a4f2c;
+  --color-brown-700: #5b3a21;
+  --color-brown-800: #43291a;
+  --color-brown-900: #2d1b10;
+  --color-leaf-50: #eef7ee;
+  --color-leaf-100: #d6ecd6;
+  --color-leaf-500: #3f8f4a;
+  --color-leaf-600: #2f7a3b;
+  --color-leaf-700: #23632e;
+}
+
+html { font-size: 17px; }
+@media (min-width: 1024px) { html { font-size: 18px; } }
+body { @apply bg-cream-100 text-brown-900 antialiased; }
+
+@layer components {
+  .card { @apply bg-white rounded-3xl border border-cream-200 shadow-sm p-5 sm:p-6; }
+  .btn, .btn-primary, .btn-brown, .btn-secondary, .btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-lg font-bold min-h-[52px] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-leaf-500; }
+  .btn-primary { @apply bg-leaf-600 text-white hover:bg-leaf-700; }
+  .btn-brown { @apply bg-brown-700 text-white hover:bg-brown-800; }
+  .btn-secondary { @apply bg-cream-100 text-brown-800 border-2 border-cream-300 hover:bg-cream-200; }
+  .btn-danger { @apply bg-red-700 text-white hover:bg-red-800; }
+  .btn-sm { @apply min-h-[42px] px-3 py-2 text-base rounded-xl; }
+  .label { @apply block text-base font-bold text-brown-800 mb-1.5; }
+  .input { @apply w-full rounded-2xl border-2 border-cream-300 bg-cream-50 px-4 py-3 text-lg text-brown-900 min-h-[52px] focus:border-leaf-500 focus:bg-white focus:outline-none; }
+  .hint { @apply text-sm text-brown-500 mt-1; }
+  .table-wrap { @apply overflow-x-auto rounded-2xl border border-cream-200; }
+  .tbl { @apply w-full text-left text-base; }
+  .tbl th { @apply bg-cream-100 text-brown-700 font-bold px-4 py-3 whitespace-nowrap; }
+  .tbl td { @apply px-4 py-3 border-t border-cream-200 align-middle; }
+  .tbl tbody tr:hover { @apply bg-cream-50; }
+  .num { @apply text-right tabular-nums whitespace-nowrap; }
+  .badge { @apply inline-block rounded-full px-3 py-1 text-sm font-bold; }
+}
+
+@media print {
+  body { background: white; }
+  .card { border: none; box-shadow: none; padding: 0; }
+}
