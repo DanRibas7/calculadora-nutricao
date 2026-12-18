@@ -38,7 +38,7 @@ export function AuthGate({ children }: { children: (s: Session, logout: () => vo
       <form onSubmit={submit} className="card w-full max-w-md space-y-4">
         <div className="text-center">
           <div className="text-6xl" aria-hidden>🥖</div>
-          <h1 className="text-3xl font-extrabold text-brown-800 mt-2">Padaria · Precificação</h1>
+          <h1 className="text-3xl font-extrabold text-brown-800 mt-2">Precificação de Produtos</h1>
           <p className="text-brown-600">{mode === 'entrar' ? 'Entre para acessar seus dados' : 'Crie sua conta'}</p>
         </div>
         <div><label className="label" htmlFor="em">E-mail</label><input id="em" className="input" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></div>
