@@ -9,10 +9,10 @@ import UpdatePrices from './pages/UpdatePrices';
 import History from './pages/History';
 import Settings from './pages/Settings';
 
-export default function App({ onLogout }: { onLogout?: () => void }) {
+export default function App() {
   return (
     <HashRouter>
-      <Layout onLogout={onLogout}>
+      <Layout>
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/revenda" element={<Resale />} />

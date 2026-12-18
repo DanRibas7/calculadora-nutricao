@@ -77,7 +77,7 @@ export function InstallButton({ className = '' }: { className?: string }) {
             )}
             <p className="text-brown-600">
               {isIOS()
-                ? 'Atenção: no iPhone, o app instalado guarda os dados separados do Safari. Depois de instalar, use sempre o ícone (para levar os dados, use Multiplicadores → Baixar backup / Restaurar backup).'
+                ? 'Atenção: no iPhone, o app instalado guarda os dados separados do Safari. Depois de instalar, use sempre o ícone (para levar os dados, use Configurações → Baixar backup / Restaurar backup, ou ative a nuvem).'
                 : 'O app instalado usa os mesmos dados deste navegador, neste aparelho.'}
             </p>
           </div>

@@ -4,6 +4,7 @@ import { deleteCategory, saveCategory, uid } from '../lib/ops';
 import type { Category, Database } from '../lib/types';
 import { useStore } from '../store/Store';
 import { NumberInput, PageHeader, useConfirm } from '../components/ui';
+import { CloudSection } from '../components/CloudSection';
 
 export default function Settings() {
   const { db, run, toast, saveSettings, resetTo, importDb } = useStore();
@@ -73,7 +74,7 @@ export default function Settings() {
   if (!unlocked) {
     return (
       <div>
-        <PageHeader icon="⚙️" title="Multiplicadores" subtitle="Área do administrador." />
+        <PageHeader icon="⚙️" title="Configurações" subtitle="Área do administrador." />
         <form className="card max-w-md space-y-4" onSubmit={(e) => {
           e.preventDefault();
           if (pinTry === db.settings.adminPin) setUnlocked(true);
@@ -89,10 +90,12 @@ export default function Settings() {
 
   return (
     <div className="space-y-6">
-      <PageHeader icon="⚙️" title="Categorias e multiplicadores"
-        subtitle="Política de precificação. Ao alterar um multiplicador, todos os produtos da categoria são recalculados na hora." />
+      <PageHeader icon="⚙️" title="Configurações"
+        subtitle="Multiplicadores de preço, onde guardar os dados e cópias de segurança." />
 
       <section className="card">
+        <h2 className="text-xl font-extrabold text-brown-800">🏷️ Categorias e multiplicadores</h2>
+        <p className="text-brown-600 mb-4">Ao alterar um multiplicador, todos os produtos da categoria são recalculados na hora.</p>
         <div className="table-wrap">
           <table className="tbl">
             <thead><tr><th>Categoria</th><th>Multiplicador</th><th className="num">Acréscimo</th><th className="num">Produtos</th><th className="text-right">Ações</th></tr></thead>
@@ -102,7 +105,7 @@ export default function Settings() {
                 const dirty = !!draft[c.id] && (d.name !== c.name || d.multiplier !== c.multiplier);
                 return (
                   <tr key={c.id} className={dirty ? 'bg-amber-50' : ''}>
-                    <td className="min-w-[220px]"><input className="input" aria-label={`Nome da categoria ${c.name}`} value={d.name} onChange={(e) => setDraft({ ...draft, [c.id]: { ...d, name: e.target.value } })} /></td>
+                    <td className="min-w-[280px]"><input className="input" aria-label={`Nome da categoria ${c.name}`} value={d.name} onChange={(e) => setDraft({ ...draft, [c.id]: { ...d, name: e.target.value } })} /></td>
                     <td className="w-44"><NumberInput ariaLabel={`Multiplicador de ${c.name}`} prefix="×" value={d.multiplier} maxDigits={4} onChange={(v) => setDraft({ ...draft, [c.id]: { ...d, multiplier: v } })} /></td>
                     <td className="num">{d.multiplier ? fmtPct((d.multiplier - 1) * 100) : '—'}</td>
                     <td className="num">{usage(c.id)}</td>
@@ -123,6 +126,8 @@ export default function Settings() {
         </div>
         <p className="hint mt-3">Exemplo: multiplicador {fmtMult(3.33)} = preço de venda é 3,33 vezes o custo (acréscimo de 233%).</p>
       </section>
+
+      <CloudSection />
 
       <section className="card space-y-3">
         <h2 className="text-xl font-extrabold text-brown-800">🔒 PIN do administrador</h2>
