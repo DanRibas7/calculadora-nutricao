@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { fmtBRL, fmtBRLPrecise, fmtMult, fmtPct, parseBR, toInput } from '../lib/calc';
 import type { PriceBreakdown } from '../lib/calc';
 
@@ -84,8 +85,8 @@ export function Modal({ title, onClose, children, wide = false }: { title: strin
       document.body.style.overflow = '';
     };
   }, [onClose]);
-  return (
-    <div className="fixed inset-0 z-40 bg-brown-900/50 flex items-start sm:items-center justify-center p-0 sm:p-6 overflow-y-auto" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+  return createPortal(
+    <div className="fixed inset-0 z-40 bg-brown-900/50 text-brown-900 text-left font-normal flex items-start sm:items-center justify-center p-0 sm:p-6 overflow-y-auto" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={ref} role="dialog" aria-modal="true" aria-label={title}
         className={`bg-cream-50 w-full ${wide ? 'sm:max-w-5xl' : 'sm:max-w-2xl'} min-h-screen sm:min-h-0 sm:rounded-3xl shadow-2xl`}>
         <div className="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-cream-200 sticky top-0 bg-cream-50 sm:rounded-t-3xl z-10">
@@ -94,7 +95,8 @@ export function Modal({ title, onClose, children, wide = false }: { title: strin
         </div>
         <div className="p-5 sm:p-7">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

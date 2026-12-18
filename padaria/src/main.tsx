@@ -30,3 +30,10 @@ function CloudApp() {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>{supabaseConfigured() ? <CloudApp /> : <LocalApp />}</StrictMode>,
 );
+
+// Registra o service worker (app instalável e funcionando offline) só na versão publicada.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+  });
+}
