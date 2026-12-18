@@ -120,6 +120,13 @@ begin
   end loop;
 end $$;
 
+-- Permissões da API (o login decide o acesso; o RLS acima limita cada um aos próprios dados)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on categories, ingredients, ingredient_price_history, resale_products,
+  recipes, recipe_items, cost_history, settings to authenticated;
+-- Usado só para o app testar a conexão; sem login o RLS não devolve nenhuma linha.
+grant select on categories to anon;
+
 -- Visão útil para relatórios no próprio Supabase: custo atual por grama/ml/unidade de cada ingrediente
 create or replace view ingredient_costs with (security_invoker = on) as
 select i.id, i.user_id, i.name, i.purchase_price,
@@ -130,3 +137,4 @@ select i.id, i.user_id, i.name, i.purchase_price,
          case i.purchase_unit when 'kg' then 1000 when 'L' then 1000 when 'mg' then 0.001 when 'dz' then 12 else 1 end, 0)
          as cost_per_base
 from ingredients i;
+grant select on ingredient_costs to authenticated;

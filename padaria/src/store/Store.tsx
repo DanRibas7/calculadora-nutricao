@@ -4,8 +4,12 @@ import type { Database, Settings } from '../lib/types';
 import { buildSeed, categoriesOnly } from '../data/seed';
 import type { Repository } from './repository';
 
+export interface Account { email: string; url: string; logout: () => void }
+
 interface StoreValue {
   db: Database;
+  /** Conta na nuvem (Supabase); ausente no modo "só neste aparelho". */
+  account?: Account;
   mode: Repository['mode'];
   /** Executa uma operação de negócio; grava no banco e atualiza a tela. Lança erro amigável se inválida. */
   run: (op: (db: Database) => Change) => Promise<void>;
@@ -25,7 +29,14 @@ export function useStore() {
 
 interface Toast { id: number; msg: string; kind: 'ok' | 'erro' }
 
-export function StoreProvider({ repo, children }: { repo: Repository; children: ReactNode }) {
+export function StoreProvider({ repo, children, firstRun = buildSeed, onFirstRun, account }: {
+  account?: Account;
+  repo: Repository;
+  children: ReactNode;
+  /** Dados usados quando o banco ainda está vazio (primeiro uso). Padrão: exemplos. */
+  firstRun?: () => Database;
+  onFirstRun?: () => void;
+}) {
   const [db, setDb] = useState<Database | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -38,20 +49,25 @@ export function StoreProvider({ repo, children }: { repo: Repository; children: 
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), kind === 'erro' ? 6000 : 3500);
   }, []);
 
+  const started = useRef<Repository | null>(null);
   useEffect(() => {
+    if (started.current === repo) return; // evita carregar duas vezes (modo de desenvolvimento)
+    started.current = repo;
     (async () => {
       try {
         let loaded = await repo.load();
         if (!loaded) {
-          // Primeiro uso: carrega exemplos para demonstrar o funcionamento.
-          loaded = buildSeed();
+          // Primeiro uso: exemplos (ou os dados deste aparelho, ao ativar a nuvem).
+          loaded = firstRun();
           await repo.replaceAll(loaded);
+          onFirstRun?.();
         }
         setDb(loaded);
       } catch (e) {
         setLoadError((e as Error).message);
       }
     })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [repo]);
 
   const run = useCallback(async (op: (db: Database) => Change) => {
@@ -78,8 +94,8 @@ export function StoreProvider({ repo, children }: { repo: Repository; children: 
   }, [importDb]);
 
   const value = useMemo(
-    () => (db ? { db, mode: repo.mode, run, saveSettings, resetTo, importDb, toast } : null),
-    [db, repo.mode, run, saveSettings, resetTo, importDb, toast],
+    () => (db ? { db, account, mode: repo.mode, run, saveSettings, resetTo, importDb, toast } : null),
+    [db, account, repo.mode, run, saveSettings, resetTo, importDb, toast],
   );
 
   if (loadError) {

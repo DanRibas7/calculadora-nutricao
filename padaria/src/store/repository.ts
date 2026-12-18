@@ -27,7 +27,8 @@ export class LocalRepository implements Repository {
   mode = 'local' as const;
   constructor(private storage: Storage = localStorage) {}
 
-  private read(): Database | null {
+  /** Lê os dados deste aparelho (também usado para levar os dados à nuvem). */
+  read(): Database | null {
     const raw = this.storage.getItem(KEY);
     if (!raw) return null;
     try {
@@ -93,13 +94,14 @@ function rowIn(r: Record<string, unknown>) {
   return out;
 }
 
-export function supabaseConfigured(): boolean {
-  return Boolean(import.meta.env?.VITE_SUPABASE_URL && import.meta.env?.VITE_SUPABASE_ANON_KEY);
-}
-
 let client: SupabaseClient | null = null;
-export function getSupabase(): SupabaseClient {
-  if (!client) client = createClient(import.meta.env.VITE_SUPABASE_URL!, import.meta.env.VITE_SUPABASE_ANON_KEY!);
+let clientUrl = '';
+/** Cliente Supabase da configuração escolhida (a troca de configuração recarrega a página). */
+export function getSupabase(cfg: { url: string; anonKey: string }): SupabaseClient {
+  if (!client || clientUrl !== cfg.url) {
+    client = createClient(cfg.url, cfg.anonKey);
+    clientUrl = cfg.url;
+  }
   return client;
 }
 
@@ -139,8 +141,8 @@ export class SupabaseRepository implements Repository {
   }
 
   async saveSettings(s: Settings) {
-    const { data: u } = await this.sb.auth.getUser();
-    const { error } = await this.sb.from('settings').upsert({ user_id: u.user?.id, admin_pin: s.adminPin });
+    // user_id é preenchido pelo banco (default auth.uid()); a linha é única por usuário.
+    const { error } = await this.sb.from('settings').upsert({ admin_pin: s.adminPin }, { onConflict: 'user_id' });
     if (error) throw new Error(`Erro ao salvar configurações: ${error.message}`);
   }
 

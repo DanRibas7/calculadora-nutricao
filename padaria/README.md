@@ -16,16 +16,21 @@ indicadores são recalculados automaticamente.
 | Lista de preços | Revenda + produção, filtros, busca, ordenação, exportação CSV (Excel) |
 | Atualizar valores | Atualização rápida de vários preços de compra com relatório do recálculo |
 | Histórico | Histórico de custos dos produtos e de preços dos ingredientes |
-| Multiplicadores | Edição das categorias/multiplicadores (PIN de administrador opcional), backup/restauração |
+| Configurações | Categorias e multiplicadores (PIN de administrador opcional), dados na nuvem opcional, backup/restauração |
 
-## Banco de dados
-- **Sem configuração:** os dados ficam salvos no navegador do aparelho (persistentes, continuam após fechar o app). Na primeira abertura são carregados exemplos.
-- **Supabase (PostgreSQL + login):** para acessar de vários aparelhos.
-  1. Crie um projeto em supabase.com e rode `supabase/schema.sql` no SQL Editor (tabelas, chaves estrangeiras e Row Level Security por usuário).
-  2. Copie `.env.example` para `.env` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
-  3. `npm run build`. O app passa a exigir login (e-mail e senha).
+## Onde os dados ficam (cada aparelho escolhe)
+- **Só neste aparelho (padrão):** os dados ficam no navegador do aparelho, persistentes. Nada a configurar.
+- **Na nuvem (opcional, Supabase/PostgreSQL com login):** ative em **Configurações → Dados na nuvem**. A própria tela guia os passos:
+  1. criar conta e projeto em supabase.com;
+  2. rodar o script `supabase/schema.sql` no SQL Editor (botões "Copiar script" / "Baixar script");
+  3. colocar o endereço do app em *Authentication → URL Configuration → Site URL*;
+  4. colar a *Project URL* e a chave *anon public* e clicar em "Testar e ativar".
+  Depois o app pede para criar a conta (e-mail e senha). Os dados que já estavam no aparelho podem ser levados para a nuvem.
+  Para outros aparelhos, use "Copiar link para outro aparelho" e entre com a mesma conta.
+  Para desistir, "Usar só este aparelho" (com opção de copiar os dados da nuvem para o aparelho).
+- Opcionalmente, a publicação pode já vir configurada com `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (ver `.env.example`); cada aparelho ainda pode escolher "não usar a nuvem".
 
-Dados do modo local podem ser levados para a nuvem com **Multiplicadores → Baixar backup** e depois **Restaurar backup** já logado.
+Cada conta só acessa os próprios dados (Row Level Security). A chave *anon* é pública por natureza; a proteção vem do login.
 
 ## Cálculos
 - `src/lib/calc.ts` usa decimal.js (40 dígitos); nada é arredondado antes do resultado final. Exibição com 2 casas (arredondamento meio-para-cima: 3,50 × 3,33 = R$ 11,66); custos por grama com até 6 casas.

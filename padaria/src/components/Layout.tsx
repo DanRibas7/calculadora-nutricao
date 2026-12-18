@@ -11,12 +11,12 @@ export const NAV = [
   { to: '/precos', icon: '🏷️', label: 'Lista de preços' },
   { to: '/atualizar', icon: '💲', label: 'Atualizar valores' },
   { to: '/historico', icon: '📈', label: 'Histórico' },
-  { to: '/configuracoes', icon: '⚙️', label: 'Multiplicadores' },
+  { to: '/configuracoes', icon: '⚙️', label: 'Configurações' },
 ];
 
-export function Layout({ children, onLogout }: { children: ReactNode; onLogout?: () => void }) {
+export function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const { mode } = useStore();
+  const { mode, account } = useStore();
   const loc = useLocation();
 
   const nav = (
@@ -44,9 +44,10 @@ export function Layout({ children, onLogout }: { children: ReactNode; onLogout?:
       <InstallButton className="btn w-full bg-leaf-600 hover:bg-leaf-700 text-white" />
       <div className="flex items-center gap-2">
         <span className={`inline-block w-2.5 h-2.5 rounded-full ${mode === 'supabase' ? 'bg-leaf-500' : 'bg-cream-300'}`} />
-        {mode === 'supabase' ? 'Dados na nuvem (Supabase)' : 'Dados salvos neste aparelho'}
+        {mode === 'supabase' ? 'Dados na nuvem' : 'Dados salvos neste aparelho'}
       </div>
-      {onLogout && <button className="underline text-cream-100" onClick={onLogout}>Sair da conta</button>}
+      {account && <div className="break-all">{account.email}</div>}
+      {account && <button className="underline text-cream-100" onClick={account.logout}>Sair da conta</button>}
     </div>
   );
 
