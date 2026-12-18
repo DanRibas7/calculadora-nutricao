@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useStore } from '../store/Store';
+import { InstallButton } from './InstallButton';
 
 export const NAV = [
   { to: '/', icon: '🏠', label: 'Painel' },
@@ -39,7 +40,8 @@ export function Layout({ children, onLogout }: { children: ReactNode; onLogout?:
   );
 
   const footer = (
-    <div className="mt-auto pt-6 text-cream-200 text-sm space-y-2">
+    <div className="mt-auto pt-6 text-cream-200 text-sm space-y-3">
+      <InstallButton className="btn w-full bg-leaf-600 hover:bg-leaf-700 text-white" />
       <div className="flex items-center gap-2">
         <span className={`inline-block w-2.5 h-2.5 rounded-full ${mode === 'supabase' ? 'bg-leaf-500' : 'bg-cream-300'}`} />
         {mode === 'supabase' ? 'Dados na nuvem (Supabase)' : 'Dados salvos neste aparelho'}

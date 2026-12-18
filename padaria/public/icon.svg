@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#5b3a21"/>
+  <g transform="translate(256 262) rotate(-12)">
+    <path d="M-150 -95 H70 L150 0 L70 95 H-150 Q-170 95 -170 75 V-75 Q-170 -95 -150 -95 Z" fill="#f8f1e4"/>
+    <circle cx="82" cy="0" r="18" fill="#5b3a21"/>
+    <text x="-40" y="42" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="128" fill="#2f7a3b">R$</text>
+  </g>
+</svg>
